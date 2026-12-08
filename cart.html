@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review your Mnyovu's Kitchen order and choose delivery, pickup and demo payment options.">
+  <meta name="theme-color" content="#1E6B3A">
+  <meta property="og:title" content="Your cart | Mnyovu's Kitchen">
+  <meta property="og:description" content="Review your order from Mnyovu's Kitchen.">
+  <meta property="og:image" content="./assets/logo/logo.png">
+  <title>Your cart | Mnyovu's Kitchen</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/favicon-192.png">
+  <link rel="shortcut icon" href="./favicon.ico">
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script defer src="./data/menu.js"></script>
+  <script defer src="./js/shared.js"></script>
+  <script defer src="./js/cart.js"></script>
+</head>
+<body>
+  <p class="demo-banner">DEMO - sample data only</p>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html" aria-label="Mnyovu's Kitchen home">
+        <img class="brand-logo" src="./assets/logo/logo-dark.png" alt="Mnyovu's Kitchen logo" width="160" height="48" data-logo-fallback>
+        <span class="wordmark" hidden>MNYOVU'S <span class="wordmark-accent">KITCHEN</span></span>
+      </a>
+      <nav class="brand-nav" aria-label="Main navigation">
+        <a href="./index.html">Home</a>
+        <a href="./menu.html">Menu</a>
+        <a href="./contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page-content">
+    <h1>Your cart &amp; checkout</h1>
+    <p id="empty-cart-message" class="notice" hidden>Your cart is empty. <a href="./menu.html">Browse today's menu</a>.</p>
+    <div class="checkout-grid">
+      <div>
+        <section class="checkout-section" aria-labelledby="items-title">
+          <h2 id="items-title">Your items</h2>
+          <ul id="cart-items" class="order-summary-list"></ul>
+        </section>
+
+        <section class="checkout-section" aria-labelledby="extras-title">
+          <h2 id="extras-title">Add extras</h2>
+          <div id="extras-list" class="card-grid"></div>
+        </section>
+
+        <form id="checkout-form">
+          <section class="checkout-section" aria-labelledby="customer-title">
+            <h2 id="customer-title">1. Your details</h2>
+            <div class="form-grid">
+              <label for="customer-name">Name
+                <input id="customer-name" name="customerName" autocomplete="name" required>
+              </label>
+              <label for="customer-phone">Phone number
+                <input id="customer-phone" name="phone" type="tel" autocomplete="tel" required>
+              </label>
+            </div>
+          </section>
+
+          <section class="checkout-section" aria-labelledby="fulfilment-title">
+            <h2 id="fulfilment-title">2. Delivery or pickup</h2>
+            <fieldset>
+              <legend>How would you like your order?</legend>
+              <div class="fulfilment-options">
+                <label class="choice-card">
+                  <input type="radio" name="fulfilment" value="delivery" checked>
+                  <span><strong>Delivery</strong><br>Delivery fee depends on distance.</span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="fulfilment" value="pickup">
+                  <span><strong>Pickup</strong><br>Ready in about 20 minutes.</span>
+                </label>
+              </div>
+            </fieldset>
+            <div id="delivery-fields" class="form-grid">
+              <label for="suburb">Suburb
+                <select id="suburb" name="suburb" required>
+                  <option value="">Choose your suburb</option>
+                  <option>Jeppestown</option>
+                  <option>Maboneng</option>
+                  <option>Doornfontein</option>
+                  <option>Johannesburg CBD</option>
+                  <option>Troyeville</option>
+                  <option>Bertrams</option>
+                  <option>Kensington</option>
+                  <option>Cyrildene</option>
+                  <option>Bez Valley</option>
+                  <option>Berea</option>
+                  <option>Malvern</option>
+                  <option>Yeoville</option>
+                  <option>Hillbrow</option>
+                  <option>Fordsburg</option>
+                  <option>Newtown</option>
+                  <option>Bedfordview</option>
+                  <option>Edenvale</option>
+                  <option>Germiston</option>
+                  <option>Sandton</option>
+                  <option>Rosebank</option>
+                  <option>Soweto</option>
+                  <option>Alexandra</option>
+                  <option value="other">Other area</option>
+                </select>
+              </label>
+              <label for="street-address">Street address and unit details
+                <input id="street-address" name="streetAddress" autocomplete="street-address" required>
+              </label>
+              <div id="other-area-fields" class="form-grid" hidden>
+                <label for="other-distance">Approximate distance from the kitchen (km)
+                  <input id="other-distance" type="number" min="0" step="0.1" inputmode="decimal">
+                </label>
+                <label for="other-direction">Approximate direction
+                  <select id="other-direction">
+                    <option value="">Choose direction</option>
+                    <option value="N">North</option>
+                    <option value="NE">North-east</option>
+                    <option value="E">East</option>
+                    <option value="SE">South-east</option>
+                    <option value="S">South</option>
+                    <option value="SW">South-west</option>
+                    <option value="W">West</option>
+                    <option value="NW">North-west</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <div id="pickup-details" class="notice" hidden>
+              <p>Pickup is ready in about 20 minutes.</p>
+              <address class="address-block">
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=35+Macintyre+Street+Jeppestown+Johannesburg" target="_blank" rel="noopener">35 Macintyre Street, Jeppestown, Johannesburg</a>
+              </address>
+            </div>
+            <p id="delivery-notice" class="notice" hidden></p>
+            <p id="delivery-estimate" class="muted" aria-live="polite"></p>
+          </section>
+
+          <section class="checkout-section" aria-labelledby="payment-title">
+            <h2 id="payment-title">3. How would you like to pay?</h2>
+            <fieldset>
+              <legend>Choose a demo payment method</legend>
+              <div class="payment-options">
+                <label class="payment-card">
+                  <input type="radio" name="paymentMethod" value="card" required>
+                  <span><strong>Card (demo)</strong><small>Fake payment only</small></span>
+                </label>
+                <label class="payment-card">
+                  <input type="radio" name="paymentMethod" value="eft">
+                  <span><strong>EFT (demo)</strong><small>Sample banking details only</small></span>
+                </label>
+                <label class="payment-card">
+                  <input type="radio" name="paymentMethod" value="cash" checked>
+                  <span><strong>Cash on delivery / pay at pickup</strong><small>Pay the driver or at the counter</small></span>
+                </label>
+              </div>
+            </fieldset>
+            <div id="card-payment" class="form-grid" hidden>
+              <p class="notice"><strong>DEMO - do not enter real card details.</strong> Never use a real card. The demo only checks field formats; card fields are not saved or sent.</p>
+              <label for="card-name">Name on card
+                <input id="card-name" name="demoCardName" autocomplete="off" maxlength="100">
+              </label>
+              <label for="card-number">Card number
+                <input id="card-number" name="demoCardNumber" type="text" inputmode="numeric" autocomplete="off" maxlength="23" aria-describedby="card-error">
+              </label>
+              <div class="form-grid">
+                <label for="card-expiry">Expiry (MM/YY)
+                  <input id="card-expiry" name="demoCardExpiry" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="MM/YY" aria-describedby="card-error">
+                </label>
+                <label for="card-cvv">CVV
+                  <input id="card-cvv" name="demoCardCvv" type="password" inputmode="numeric" autocomplete="off" maxlength="4" aria-describedby="card-error">
+                </label>
+              </div>
+              <p id="card-error" class="error-message" role="alert" hidden></p>
+              <button id="pay-demo-button" type="button">Pay R0</button>
+              <p id="payment-feedback" aria-live="polite"></p>
+            </div>
+            <div id="eft-payment" class="notice" hidden>
+              <h3>Sample EFT details (demo only)</h3>
+              <p>Bank: Demo Bank<br>Account name: Mnyovu's Kitchen Demo<br>Account number: 0000000000<br>Branch code: 000000</p>
+              <p>Reference: <strong id="eft-reference"></strong></p>
+              <p>No transfer is made or verified in this demo.</p>
+            </div>
+            <p id="cash-payment" class="notice">Pay the driver on delivery or at the counter for pickup.</p>
+          </section>
+
+          <p id="kitchen-order-status" class="notice" role="status" aria-live="polite"></p>
+          <button id="place-order-button" type="submit">Place demo order</button>
+        </form>
+      </div>
+
+      <aside class="checkout-sidebar">
+        <section class="checkout-section" aria-labelledby="summary-title">
+          <h2 id="summary-title">Order summary</h2>
+          <ul id="summary-items" class="order-summary-list"></ul>
+          <div class="totals-list">
+            <div><span>Items</span><strong id="subtotal">R0</strong></div>
+            <div><span>Delivery fee</span><strong id="delivery-fee">R0</strong></div>
+            <div class="grand-total"><span>Total</span><strong id="grand-total">R0</strong></div>
+          </div>
+          <p id="price-confirmation-note" class="notice" hidden>The kitchen will confirm the price for Uphuthu/Pap &amp; Braai. This item is not included in the total.</p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="brand-logo" src="./assets/logo/logo-dark.png" alt="Mnyovu's Kitchen logo" width="160" height="40" data-logo-fallback>
+        <span class="wordmark" hidden>MNYOVU'S <span class="wordmark-accent">KITCHEN</span></span>
+      </div>
+      <address class="address-block"><a href="https://www.google.com/maps/search/?api=1&amp;query=35+Macintyre+Street+Jeppestown+Johannesburg" target="_blank" rel="noopener">35 Macintyre Street, Jeppestown, Johannesburg</a></address>
+      <a href="./menu.html">Back to menu</a>
+    </div>
+  </footer>
+</body>
+</html>

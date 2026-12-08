@@ -429,7 +429,7 @@ button.secondary:hover {
   pointer-events: none;
 }
 
-.sticky-cart button {
+.sticky-cart .button {
   width: min(100%, 28rem);
   min-height: 54px;
   box-shadow: 0 4px 16px rgb(0 0 0 / 22%);
@@ -500,6 +500,228 @@ dialog::backdrop {
 
 .address-block {
   font-style: normal;
+}
+
+.checkout-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.checkout-section {
+  margin-block: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  background: var(--surface);
+}
+
+.checkout-section h2 {
+  margin-top: 0;
+}
+
+.form-grid {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.form-grid label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 700;
+}
+
+.form-grid input,
+.form-grid select {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #767d77;
+  border-radius: 0.45rem;
+  padding: 0.65rem;
+  background: #fff;
+  color: var(--ink);
+}
+
+.fulfilment-options,
+.payment-options {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.choice-card,
+.payment-card {
+  display: flex;
+  min-height: 58px;
+  align-items: flex-start;
+  gap: 0.7rem;
+  border: 2px solid var(--border);
+  border-radius: 0.7rem;
+  padding: 0.8rem;
+  background: #fff;
+  cursor: pointer;
+}
+
+.choice-card:has(input:checked),
+.payment-card:has(input:checked) {
+  border-color: var(--green);
+  background: #edf5ed;
+}
+
+.choice-card input,
+.payment-card input {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex: 0 0 auto;
+  accent-color: var(--green);
+}
+
+.payment-card span {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.notice {
+  border-left: 4px solid var(--orange);
+  padding: 0.75rem 1rem;
+  background: #fff1df;
+}
+
+.error-message {
+  color: #8a2d21;
+  font-weight: 700;
+}
+
+.order-summary-list {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.order-summary-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.7rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.6rem;
+}
+
+.quantity-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.quantity-controls button {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 0.4rem;
+}
+
+.quantity-controls .remove-item {
+  background: #f5e6db;
+  color: #733719;
+}
+
+.quantity-controls .remove-item:hover {
+  background: #efd4c1;
+}
+
+.totals-list {
+  display: grid;
+  gap: 0.3rem;
+  margin: 1rem 0;
+}
+
+.totals-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.totals-list .grand-total {
+  margin-top: 0.4rem;
+  border-top: 2px solid var(--charcoal);
+  padding-top: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+.processing-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.spinner {
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 3px solid #d5e0d6;
+  border-top-color: var(--green);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.status-tracker {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.4rem;
+}
+
+.status-tracker li {
+  padding-left: 0.25rem;
+}
+
+.status-tracker li.is-current {
+  color: var(--green);
+  font-weight: 900;
+}
+
+.status-tracker li.is-complete {
+  color: #48534b;
+}
+
+.delivery-code {
+  display: inline-block;
+  border: 2px dashed var(--orange);
+  border-radius: 0.65rem;
+  padding: 0.55rem 0.9rem;
+  background: #fff8eb;
+  font-size: 1.8rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+}
+
+@media (min-width: 760px) {
+  .checkout-grid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(18rem, 0.8fr);
+    align-items: start;
+  }
+
+  .checkout-sidebar {
+    position: sticky;
+    top: 1rem;
+  }
+
+  .payment-options,
+  .fulfilment-options {
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 
 .site-footer .muted {

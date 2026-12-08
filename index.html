@@ -30,7 +30,7 @@
         <a href="./index.html" aria-current="page">Home</a>
         <a href="./menu.html">Menu</a>
         <a href="./contact.html">Contact</a>
-        <button type="button" data-open-cart>Cart (<span data-cart-count>0</span>) - <span data-cart-total>R0</span></button>
+        <a class="button" href="./cart.html">View cart (<span data-cart-count>0</span>) - <span data-cart-total>R0</span></a>
       </nav>
     </div>
   </header>
@@ -120,16 +120,6 @@
       <a href="./contact.html">Contact the kitchen</a>
     </div>
   </footer>
-
-  <dialog data-cart-dialog aria-labelledby="cart-dialog-title">
-    <div class="dialog-header">
-      <h2 id="cart-dialog-title">Your cart</h2>
-      <form method="dialog"><button type="submit" class="secondary">Close</button></form>
-    </div>
-    <p data-cart-empty>Your cart is empty.</p>
-    <ul class="cart-dialog-items" data-cart-items></ul>
-    <p><strong>Cart total: <span data-cart-total>R0</span></strong></p>
-  </dialog>
 
   <dialog data-offer-dialog aria-labelledby="offer-dialog-title">
     <div class="dialog-header">

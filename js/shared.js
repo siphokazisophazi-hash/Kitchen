@@ -111,24 +111,6 @@
     });
   }
 
-  function renderCartDialog(dialog) {
-    const list = dialog.querySelector("[data-cart-items]");
-    const empty = dialog.querySelector("[data-cart-empty]");
-    const cart = getCart();
-    list.replaceChildren();
-    empty.hidden = cart.length > 0;
-    cart.forEach(function (item) {
-      const row = document.createElement("li");
-      const name = document.createElement("span");
-      const price = document.createElement("strong");
-      const description = [item.side, item.note].filter(Boolean).join(" - ");
-      name.textContent = (item.quantity > 1 ? item.quantity + " x " : "") + item.name + (description ? " (" + description + ")" : "");
-      price.textContent = item.unitPrice == null ? "Price to be confirmed" : formatMoney(item.unitPrice * (item.quantity || 1));
-      row.append(name, price);
-      list.append(row);
-    });
-  }
-
   function showToast(message) {
     let toast = document.querySelector("[data-toast]");
     if (!toast) {
@@ -196,18 +178,6 @@
       image.addEventListener("error", showFallback, { once: true });
       if (image.complete && image.naturalWidth === 0) showFallback();
       if (image.complete && image.naturalWidth > 0) fallback.hidden = true;
-    });
-    document.querySelectorAll("[data-cart-dialog]").forEach(function (dialog) {
-      const opener = document.querySelector("[data-open-cart]");
-      if (opener) {
-        opener.addEventListener("click", function () {
-          renderCartDialog(dialog);
-          dialog.showModal();
-        });
-      }
-      dialog.addEventListener("click", function (event) {
-        if (event.target === dialog) dialog.close();
-      });
     });
     document.querySelectorAll("[data-offer-dialog]").forEach(function (dialog) {
       document.querySelectorAll("[data-open-offer]").forEach(function (opener) {

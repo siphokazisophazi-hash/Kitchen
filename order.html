@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Track your Mnyovu's Kitchen demo order and delivery status.">
+  <meta name="theme-color" content="#1E6B3A">
+  <meta property="og:title" content="Track your order | Mnyovu's Kitchen">
+  <meta property="og:description" content="Follow your Mnyovu's Kitchen order from received to delivered.">
+  <meta property="og:image" content="./assets/logo/logo.png">
+  <title>Track your order | Mnyovu's Kitchen</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/favicon-192.png">
+  <link rel="shortcut icon" href="./favicon.ico">
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script defer src="./data/menu.js"></script>
+  <script defer src="./js/shared.js"></script>
+  <script defer src="./js/order.js"></script>
+</head>
+<body>
+  <p class="demo-banner">DEMO - sample data only</p>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html" aria-label="Mnyovu's Kitchen home">
+        <img class="brand-logo" src="./assets/logo/logo-dark.png" alt="Mnyovu's Kitchen logo" width="160" height="48" data-logo-fallback>
+        <span class="wordmark" hidden>MNYOVU'S <span class="wordmark-accent">KITCHEN</span></span>
+      </a>
+      <nav class="brand-nav" aria-label="Main navigation">
+        <a href="./index.html">Home</a>
+        <a href="./menu.html">Menu</a>
+        <a href="./contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page-content">
+    <h1>Track your order</h1>
+    <section id="order-not-found" class="notice" hidden>
+      <p>We couldn't find this order in this browser. Check the order number or return to the menu to start a demo order.</p>
+      <a class="button" href="./menu.html">Browse menu</a>
+    </section>
+    <section id="order-details" hidden aria-live="polite">
+      <div class="card-grid">
+        <article class="content-card">
+          <h2>Order <span id="order-number"></span></h2>
+          <p id="order-status-label" class="open-badge"></p>
+          <ol id="order-tracker" class="status-tracker"></ol>
+          <p id="driver-name" hidden></p>
+        </article>
+        <article class="content-card">
+          <h2>Delivery confirmation code</h2>
+          <p>Give this four-digit code to the driver when your order arrives.</p>
+          <p id="delivery-code" class="delivery-code" aria-label="Your four digit delivery code"></p>
+          <p id="order-address"></p>
+        </article>
+      </div>
+      <section class="section-block content-card" aria-labelledby="confirmation-summary-title">
+        <h2 id="confirmation-summary-title">Order summary</h2>
+        <ul id="confirmed-items" class="order-summary-list"></ul>
+        <div class="totals-list">
+          <div><span>Items</span><strong id="confirmed-subtotal"></strong></div>
+          <div><span>Delivery fee</span><strong id="confirmed-delivery-fee"></strong></div>
+          <div class="grand-total"><span>Total</span><strong id="confirmed-total"></strong></div>
+        </div>
+        <p>Payment: <strong id="confirmed-payment-method"></strong></p>
+        <p>Payment status: <strong id="confirmed-payment-status"></strong></p>
+        <p id="confirmed-notes" class="notice" hidden></p>
+      </section>
+      <section id="rate-order-action" class="section-block" hidden>
+        <a class="button" href="./rate.html">Rate your order</a>
+      </section>
+      <p><a href="./menu.html">Order something else</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="brand-logo" src="./assets/logo/logo-dark.png" alt="Mnyovu's Kitchen logo" width="160" height="40" data-logo-fallback>
+        <span class="wordmark" hidden>MNYOVU'S <span class="wordmark-accent">KITCHEN</span></span>
+      </div>
+      <address class="address-block"><a href="https://www.google.com/maps/search/?api=1&amp;query=35+Macintyre+Street+Jeppestown+Johannesburg" target="_blank" rel="noopener">35 Macintyre Street, Jeppestown, Johannesburg</a></address>
+      <a href="./contact.html">Contact the kitchen</a>
+    </div>
+  </footer>
+</body>
+</html>
