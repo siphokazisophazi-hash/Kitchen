@@ -22,7 +22,7 @@
   <script defer src="./js/records.js"></script>
   <script defer src="./js/rate.js"></script>
 </head>
-<body>
+<body class="customer-page">
   <p class="demo-banner">DEMO - sample data only</p>
   <header class="site-header">
     <div class="header-inner">
@@ -32,6 +32,7 @@
       <nav class="brand-nav" aria-label="Main navigation">
         <a href="./index.html">Home</a>
         <a href="./menu.html">Menu</a>
+        <a href="./cart.html">Cart (<span data-cart-count>0</span>) <span data-cart-total hidden></span></a>
         <a href="./contact.html">Contact</a>
         <a href="./driver.html">Driver demo</a>
         <a href="./owner.html">Owner demo</a>
@@ -39,28 +40,37 @@
     </div>
   </header>
   <main class="page-content">
-    <h1>Rate your order</h1>
+    <h1 class="brush-heading">
+      <svg class="brush-mark" preserveAspectRatio="none" viewBox="0 0 320 60" aria-hidden="true" focusable="false"><path d="M8 13 42 8 93 11 151 7 204 11 310 8 303 21 318 31 301 48 244 44 187 49 126 45 14 51 20 37 3 28Z"></path></svg>
+      <span>Rate your order</span>
+    </h1>
     <p id="rating-order-summary" class="muted"></p>
     <p id="rating-message" class="notice" role="status" aria-live="polite"></p>
     <form id="rating-form" class="checkout-section" hidden>
       <fieldset>
-        <legend>How was the food?</legend>
+        <legend class="brush-heading">
+          <svg class="brush-mark" preserveAspectRatio="none" viewBox="0 0 320 60" aria-hidden="true" focusable="false"><path d="M8 13 42 8 93 11 151 7 204 11 310 8 303 21 318 31 301 48 244 44 187 49 126 45 14 51 20 37 3 28Z"></path></svg>
+          <span>How was the food?</span>
+        </legend>
         <div class="rating-options">
-          <label><input type="radio" name="foodRating" value="1" required><span aria-label="1 star">1 ★</span></label>
-          <label><input type="radio" name="foodRating" value="2"><span aria-label="2 stars">2 ★</span></label>
-          <label><input type="radio" name="foodRating" value="3"><span aria-label="3 stars">3 ★</span></label>
-          <label><input type="radio" name="foodRating" value="4"><span aria-label="4 stars">4 ★</span></label>
-          <label><input type="radio" name="foodRating" value="5"><span aria-label="5 stars">5 ★</span></label>
+          <label><input type="radio" name="foodRating" value="1" required><span aria-label="1 star">1 star</span></label>
+          <label><input type="radio" name="foodRating" value="2"><span aria-label="2 stars">2 stars</span></label>
+          <label><input type="radio" name="foodRating" value="3"><span aria-label="3 stars">3 stars</span></label>
+          <label><input type="radio" name="foodRating" value="4"><span aria-label="4 stars">4 stars</span></label>
+          <label><input type="radio" name="foodRating" value="5"><span aria-label="5 stars">5 stars</span></label>
         </div>
       </fieldset>
       <fieldset>
-        <legend>How was the driver?</legend>
+        <legend class="brush-heading">
+          <svg class="brush-mark" preserveAspectRatio="none" viewBox="0 0 320 60" aria-hidden="true" focusable="false"><path d="M8 13 42 8 93 11 151 7 204 11 310 8 303 21 318 31 301 48 244 44 187 49 126 45 14 51 20 37 3 28Z"></path></svg>
+          <span>How was the driver?</span>
+        </legend>
         <div class="rating-options">
-          <label><input type="radio" name="driverRating" value="1" required><span aria-label="1 star">1 ★</span></label>
-          <label><input type="radio" name="driverRating" value="2"><span aria-label="2 stars">2 ★</span></label>
-          <label><input type="radio" name="driverRating" value="3"><span aria-label="3 stars">3 ★</span></label>
-          <label><input type="radio" name="driverRating" value="4"><span aria-label="4 stars">4 ★</span></label>
-          <label><input type="radio" name="driverRating" value="5"><span aria-label="5 stars">5 ★</span></label>
+          <label><input type="radio" name="driverRating" value="1" required><span aria-label="1 star">1 star</span></label>
+          <label><input type="radio" name="driverRating" value="2"><span aria-label="2 stars">2 stars</span></label>
+          <label><input type="radio" name="driverRating" value="3"><span aria-label="3 stars">3 stars</span></label>
+          <label><input type="radio" name="driverRating" value="4"><span aria-label="4 stars">4 stars</span></label>
+          <label><input type="radio" name="driverRating" value="5"><span aria-label="5 stars">5 stars</span></label>
         </div>
       </fieldset>
       <label for="rating-comment">Comment
@@ -80,9 +90,21 @@
       <div class="footer-brand">
         <span class="wordmark">MNYOVU'S <span class="wordmark-accent">KITCHEN</span></span>
       </div>
+      <p class="footer-tagline">It's not just a meal, it's an experience</p>
       <address class="address-block"><a href="https://www.google.com/maps/search/?api=1&amp;query=35+Macintyre+Street+Jeppestown+Johannesburg" target="_blank" rel="noopener">35 Macintyre Street, Jeppestown, Johannesburg</a></address>
+      <ul class="footer-hours">
+        <li>Mon - Fri: 07:00 - 19:00</li>
+        <li>Saturday: 08:00 - 18:00</li>
+        <li>Sunday: 09:00 - 16:00</li>
+      </ul>
+      <a class="footer-whatsapp" href="https://wa.me/27737997397" target="_blank" rel="noopener">WhatsApp the kitchen</a>
       <a href="./contact.html">Contact the kitchen</a>
     </div>
   </footer>
+  <nav class="mobile-action-bar" aria-label="Quick actions">
+    <a href="./menu.html">Menu</a>
+    <a href="./cart.html">Cart (<span data-cart-count>0</span>) <span data-cart-total hidden></span></a>
+    <a href="tel:+27737997397">Call</a>
+  </nav>
 </body>
 </html>
