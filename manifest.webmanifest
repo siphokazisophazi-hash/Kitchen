@@ -1,0 +1,27 @@
+{
+  "id": "./index.html",
+  "name": "Mnyovu's Kitchen",
+  "short_name": "Mnyovu's Kitchen",
+  "description": "Mnyovu's Kitchen menu and browser-only ordering demo.",
+  "lang": "en-ZA",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff3dc",
+  "theme_color": "#1e6b3a",
+  "categories": ["food", "shopping"],
+  "icons": [
+    {
+      "src": "./assets/icons/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

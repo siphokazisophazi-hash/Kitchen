@@ -225,6 +225,11 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     initSharedPage();
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./service-worker.js").catch(function (error) {
+        console.error("Service worker registration failed:", error);
+      });
+    }
   });
 
   window.addEventListener("storage", function (event) {
