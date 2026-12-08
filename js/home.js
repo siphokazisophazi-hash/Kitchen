@@ -27,14 +27,13 @@
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = unavailable ? "Sold out" : "Add to cart";
-    button.disabled = unavailable || Boolean(selector);
-    if (selector && !unavailable) {
-      selector.addEventListener("change", function () {
-        button.disabled = selector.value === "";
-      });
-    }
+    button.disabled = unavailable;
     button.addEventListener("click", function () {
-      if (selector && !selector.value) return;
+      if (selector && !selector.value) {
+        MK.showToast("Choose your side first.");
+        selector.focus();
+        return;
+      }
       addItem(selector ? selector.value : "");
     });
     actions.append(button);
