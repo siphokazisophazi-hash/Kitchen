@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="./css/styles.css">
   <script defer src="./data/menu.js"></script>
   <script defer src="./js/shared.js"></script>
+  <script defer src="./js/records.js"></script>
   <script defer src="./js/order.js"></script>
 </head>
 <body>
@@ -35,6 +36,19 @@
   </header>
   <main class="page-content">
     <h1>Track your order</h1>
+    <form id="order-lookup-form" class="checkout-section" aria-label="Look up an order">
+      <h2>Look up an order</h2>
+      <div class="form-grid">
+        <label for="lookup-order-number">Order number
+          <input id="lookup-order-number" name="orderNo" required>
+        </label>
+        <label for="lookup-phone">Phone number used for the order
+          <input id="lookup-phone" name="phone" type="tel" autocomplete="tel" required>
+        </label>
+      </div>
+      <button type="submit">Find my order</button>
+      <p id="lookup-message" role="status" aria-live="polite"></p>
+    </form>
     <section id="order-not-found" class="notice" hidden>
       <p>We couldn't find this order in this browser. Check the order number or return to the menu to start a demo order.</p>
       <a class="button" href="./menu.html">Browse menu</a>
@@ -67,7 +81,7 @@
         <p id="confirmed-notes" class="notice" hidden></p>
       </section>
       <section id="rate-order-action" class="section-block" hidden>
-        <a class="button" href="./rate.html">Rate your order</a>
+        <a id="rate-order-link" class="button" href="./rate.html">Rate your order</a>
       </section>
       <p><a href="./menu.html">Order something else</a></p>
     </section>

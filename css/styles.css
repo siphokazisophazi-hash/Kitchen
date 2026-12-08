@@ -574,6 +574,55 @@ dialog::backdrop {
   accent-color: var(--green);
 }
 
+.rating-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 0.75rem 1rem;
+}
+
+.rating-options label {
+  display: grid;
+  min-width: 48px;
+  min-height: 48px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  padding: 0.35rem;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.rating-options label:has(input:checked) {
+  border-color: var(--orange);
+  background: #fff1df;
+}
+
+.rating-options input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.rating-options label:focus-within {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.checkout-section textarea {
+  width: 100%;
+  min-height: 110px;
+  border: 1px solid #767d77;
+  border-radius: 0.45rem;
+  padding: 0.65rem;
+  background: #fff;
+  color: var(--ink);
+}
+
 .payment-card span {
   display: grid;
   gap: 0.15rem;

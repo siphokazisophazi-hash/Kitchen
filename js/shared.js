@@ -15,7 +15,23 @@
     return value === null ? fallback : JSON.parse(value);
   }
 
+  function containsCardData(value) {
+    if (typeof value === "string") {
+      return /(?:^|[^\d])\d(?:[ -]?\d){12,18}(?!\d)/.test(value);
+    }
+    if (Array.isArray(value)) return value.some(containsCardData);
+    if (value && typeof value === "object") {
+      return Object.keys(value).some(function (key) {
+        return /card(number|name|expiry|cvv|cvc|pan)/i.test(key) || containsCardData(value[key]);
+      });
+    }
+    return false;
+  }
+
   function write(name, value) {
+    if (containsCardData(value)) {
+      throw new Error("Card numbers or card-detail fields cannot be stored in this demo.");
+    }
     const key = getStorageKey(name);
     const serialized = JSON.stringify(value);
     localStorage.setItem(key, serialized);
@@ -81,7 +97,7 @@
   function addToCart(item) {
     const cart = getCart();
     cart.push(Object.assign({
-      id: "cart-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+      id: "cart-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8),
       quantity: 1
     }, item));
     write("cart", cart);
@@ -152,7 +168,7 @@
       const values = new FormData(enquiryForm);
       const enquiries = read("enquiries", []);
       enquiries.push({
-        id: "enquiry-" + Date.now(),
+        id: "enquiry-" + Date.now().toString(36),
         createdAt: new Date().toISOString(),
         name: String(values.get("name")).trim(),
         phone: String(values.get("phone")).trim(),
@@ -220,7 +236,7 @@
   });
   window.addEventListener("mk:storage", updateCartIndicators);
 
-  window.MK = Object.freeze({
+  window.MK = {
     prefix: PREFIX,
     read: read,
     write: write,
@@ -235,5 +251,5 @@
     getCartTotals: getCartTotals,
     formatMoney: formatMoney,
     showToast: showToast
-  });
+  };
 }());

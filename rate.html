@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Rate your Mnyovu's Kitchen food and delivery experience.">
+  <meta name="theme-color" content="#1E6B3A">
+  <meta property="og:title" content="Rate your order | Mnyovu's Kitchen">
+  <meta property="og:description" content="Share feedback about your meal and delivery from Mnyovu's Kitchen.">
+  <meta property="og:image" content="./assets/logo/logo.png">
+  <title>Rate your order | Mnyovu's Kitchen</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/favicon-192.png">
+  <link rel="shortcut icon" href="./favicon.ico">
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script defer src="./data/menu.js"></script>
+  <script defer src="./js/shared.js"></script>
+  <script defer src="./js/records.js"></script>
+  <script defer src="./js/rate.js"></script>
+</head>
+<body>
+  <p class="demo-banner">DEMO - sample data only</p>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html" aria-label="Mnyovu's Kitchen home">
+        <img class="brand-logo" src="./assets/logo/logo-dark.png" alt="Mnyovu's Kitchen logo" width="160" height="48" data-logo-fallback>
+        <span class="wordmark" hidden>MNYOVU'S <span class="wordmark-accent">KITCHEN</span></span>
+      </a>
+      <nav class="brand-nav" aria-label="Main navigation">
+        <a href="./index.html">Home</a>
+        <a href="./menu.html">Menu</a>
+        <a href="./contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page-content">
+    <h1>Rate your order</h1>
+    <p id="rating-order-summary" class="muted"></p>
+    <p id="rating-message" class="notice" role="status" aria-live="polite"></p>
+    <form id="rating-form" class="checkout-section" hidden>
+      <fieldset>
+        <legend>How was the food?</legend>
+        <div class="rating-options">
+          <label><input type="radio" name="foodRating" value="1" required><span aria-label="1 star">1 ★</span></label>
+          <label><input type="radio" name="foodRating" value="2"><span aria-label="2 stars">2 ★</span></label>
+          <label><input type="radio" name="foodRating" value="3"><span aria-label="3 stars">3 ★</span></label>
+          <label><input type="radio" name="foodRating" value="4"><span aria-label="4 stars">4 ★</span></label>
+          <label><input type="radio" name="foodRating" value="5"><span aria-label="5 stars">5 ★</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>How was the driver?</legend>
+        <div class="rating-options">
+          <label><input type="radio" name="driverRating" value="1" required><span aria-label="1 star">1 ★</span></label>
+          <label><input type="radio" name="driverRating" value="2"><span aria-label="2 stars">2 ★</span></label>
+          <label><input type="radio" name="driverRating" value="3"><span aria-label="3 stars">3 ★</span></label>
+          <label><input type="radio" name="driverRating" value="4"><span aria-label="4 stars">4 ★</span></label>
+          <label><input type="radio" name="driverRating" value="5"><span aria-label="5 stars">5 ★</span></label>
+        </div>
+      </fieldset>
+      <label for="rating-comment">Comment
+        <textarea id="rating-comment" name="comment" rows="5"></textarea>
+      </label>
+      <label class="choice-card" for="is-complaint">
+        <input id="is-complaint" name="complaint" type="checkbox">
+        <span>This is a complaint. The owner will review it.</span>
+      </label>
+      <button type="submit">Submit rating</button>
+    </form>
+    <p id="rating-complete" class="notice" hidden></p>
+    <p><a id="back-to-order" href="./order.html">Back to order</a></p>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="brand-logo" src="./assets/logo/logo-dark.png" alt="Mnyovu's Kitchen logo" width="160" height="40" data-logo-fallback>
+        <span class="wordmark" hidden>MNYOVU'S <span class="wordmark-accent">KITCHEN</span></span>
+      </div>
+      <address class="address-block"><a href="https://www.google.com/maps/search/?api=1&amp;query=35+Macintyre+Street+Jeppestown+Johannesburg" target="_blank" rel="noopener">35 Macintyre Street, Jeppestown, Johannesburg</a></address>
+      <a href="./contact.html">Contact the kitchen</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const orderNumber = new URLSearchParams(window.location.search).get("orderNo");
+  let orderNumber = new URLSearchParams(window.location.search).get("orderNo");
   const stages = ["Received", "Preparing", "Ready", "On the way", "Delivered"];
   const details = document.getElementById("order-details");
   const notFound = document.getElementById("order-not-found");
@@ -16,6 +16,7 @@
     const order = findOrder();
     details.hidden = !order;
     notFound.hidden = Boolean(order);
+    if (orderNumber) document.getElementById("lookup-order-number").value = orderNumber;
     if (!order) return;
 
     document.getElementById("order-number").textContent = order.orderNo;
@@ -83,7 +84,27 @@
     notes.textContent = order.notes || "";
     notes.hidden = !order.notes;
     document.getElementById("rate-order-action").hidden = order.status !== "Delivered";
+    document.getElementById("rate-order-link").href = "./rate.html?orderNo=" + encodeURIComponent(order.orderNo);
   }
+
+  document.getElementById("order-lookup-form").addEventListener("submit", function (event) {
+    event.preventDefault();
+    const requestedOrder = document.getElementById("lookup-order-number").value.trim();
+    const requestedPhone = document.getElementById("lookup-phone").value.replace(/\D/g, "");
+    const match = MK.read("orders", []).find(function (order) {
+      return order.orderNo === requestedOrder && String(order.phone || "").replace(/\D/g, "") === requestedPhone;
+    });
+    if (!match) {
+      document.getElementById("lookup-message").textContent = "No matching order was found in this browser.";
+      details.hidden = true;
+      notFound.hidden = false;
+      return;
+    }
+    orderNumber = match.orderNo;
+    document.getElementById("lookup-message").textContent = "";
+    window.history.replaceState(null, "", "./order.html?orderNo=" + encodeURIComponent(orderNumber));
+    renderOrder();
+  });
 
   renderOrder();
   window.addEventListener("mk:storage", function (event) {

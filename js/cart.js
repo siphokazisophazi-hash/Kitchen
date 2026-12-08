@@ -488,6 +488,34 @@
       return;
     }
     try {
+      MK.logEvent({
+        orderNo: order.orderNo,
+        actorRole: "customer",
+        actorName: order.customerName,
+        action: "order_placed",
+        details: { fulfilment: order.fulfilment, total: order.total, deliveryFee: order.deliveryFee },
+        statusBefore: null,
+        statusAfter: order.status
+      });
+      MK.logEvent({
+        orderNo: order.orderNo,
+        actorRole: "customer",
+        actorName: order.customerName,
+        action: "payment_recorded",
+        details: { paymentMethod: order.paymentMethod, paymentStatus: order.paymentStatus },
+        statusBefore: order.status,
+        statusAfter: order.status
+      });
+    } catch (error) {
+      orderStatus.replaceChildren("Order " + order.orderNo + " was saved, but its audit events could not be completed: " + error.message + " ");
+      const confirmationLink = document.createElement("a");
+      confirmationLink.href = "./order.html?orderNo=" + encodeURIComponent(order.orderNo);
+      confirmationLink.textContent = "View saved order";
+      orderStatus.append(confirmationLink);
+      placeOrderButton.disabled = true;
+      return;
+    }
+    try {
       MK.write("cart", []);
     } catch (error) {
       orderStatus.replaceChildren("Order " + order.orderNo + " was saved, but the cart could not be cleared: " + error.message + " ");
