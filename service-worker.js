@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "mnyovu-kitchen-shell-v13";
+const CACHE_NAME = "mnyovu-kitchen-shell-v15";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -24,8 +24,12 @@ const APP_SHELL = [
   "./js/rate.js",
   "./js/driver.js",
   "./js/owner.js",
+  "./favicon.ico",
   "./assets/icons/app-icon-192.png",
   "./assets/icons/app-icon-512.png",
+  "./assets/icons/icon-192.png",
+  "./assets/icons/icon-512.png",
+  "./assets/icons/icon-512-maskable.png",
   "./assets/icons/favicon-32.png",
   "./assets/icons/favicon-192.png",
   "./assets/icons/apple-touch-icon.png"

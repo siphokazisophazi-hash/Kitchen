@@ -24,6 +24,17 @@ Open <http://127.0.0.1:8765/>. A local server is required for service workers; t
 
 The web app manifest and service worker provide an installable app shell and offline access to pages and static files after the first successful online visit. Install availability depends on the browser and secure-context requirements. Browser storage is not synchronized between devices.
 
+## Brand assets
+
+- Browser icon: `favicon.ico`.
+- Transparent logos: `assets/logo/logo.png` and `assets/logo/logo-dark.png`.
+- Browser and install icons: `assets/icons/favicon-32.png`, `favicon-192.png`, `icon-192.png`, `icon-512.png`, `icon-512-maskable.png` and `apple-touch-icon.png`.
+- Branded skyline: `assets/brand/design-hero.jpg`.
+- Kitchen photos: `assets/kitchen/counter.jpg`, `storefront.jpg`, `delivery-bikes.jpg` and `owner-at-table.jpg`.
+- Decorative food photos: `assets/food/plates.jpg`, `plate-full.jpg` and `platter.jpg`.
+
+Photos showing people, including `owner-at-table.jpg`, need the owner's permission before the site goes public.
+
 ## Important limitations
 
 This is a demo, not a production ordering system. It has no backend, real account authentication, live payments, or delivery integrations. Driver and owner names are demo labels, not access controls. Do not enter real customer, payment, or other sensitive information. The provided records and business details are sample data and should be confirmed before any real use.

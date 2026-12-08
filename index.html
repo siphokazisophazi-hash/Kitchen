@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Mnyovu's Kitchen in Jeppestown, Johannesburg. Thatha Lento!!! It's not just a meal, it's an experience.">
-  <meta name="theme-color" content="#1E6B3A">
+  <meta name="theme-color" content="#141414">
   <meta property="og:title" content="Mnyovu's Kitchen">
   <meta property="og:description" content="Thatha Lento!!! It's not just a meal, it's an experience.">
-  <meta property="og:image" content="./assets/icons/app-icon-512.png">
+  <meta property="og:image" content="./assets/icons/icon-512.png">
   <title>Mnyovu's Kitchen | Thatha Lento!!!</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700;800&family=Kaushan+Script&display=swap" rel="stylesheet">
+  <link rel="icon" href="./favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/favicon-192.png">
   <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
@@ -27,7 +28,8 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="./index.html" aria-label="Mnyovu's Kitchen home">
-        <span class="wordmark">MNYOVU'S <span class="wordmark-accent">KITCHEN</span></span>
+        <img class="brand-logo" src="./assets/logo/logo.png" alt="Mnyovu's Kitchen - Thatha Lento" width="557" height="424" loading="lazy" onerror="this.hidden=true; this.nextElementSibling.hidden=false">
+        <span class="wordmark wordmark-fallback" hidden>MNYOVU'S KITCHEN</span>
       </a>
       <nav class="brand-nav" aria-label="Main navigation">
         <a href="./index.html" aria-current="page">Home</a>
@@ -41,13 +43,23 @@
   </header>
   <main class="home-main">
     <section class="hero">
+      <img class="hero-mobile-photo poster-photo" src="./assets/brand/design-hero.jpg" alt="Sunlit skyline with Mnyovu's Kitchen branding" width="1200" height="1600">
       <div class="hero-inner">
-        <span class="wordmark">MNYOVU'S <span class="wordmark-accent">KITCHEN</span></span>
-        <h1>Thatha Lento!!!</h1>
-        <p class="tagline">It's not just a meal, it's an experience</p>
-        <p><span id="open-status" class="open-badge" aria-live="polite"></span></p>
-        <a class="button" href="./menu.html">Order now</a>
+        <div class="hero-copy">
+          <img class="hero-logo" src="./assets/logo/logo.png" alt="Mnyovu's Kitchen - Thatha Lento" width="557" height="424" onerror="this.hidden=true; this.nextElementSibling.hidden=false">
+          <span class="wordmark hero-fallback-wordmark" hidden>MNYOVU'S KITCHEN</span>
+          <h1>Thatha Lento!!!</h1>
+          <p class="tagline">It's not just a meal, it's an experience</p>
+          <p><span id="open-status" class="open-badge" aria-live="polite"></span></p>
+          <a class="button" href="./menu.html">Order now</a>
+        </div>
+        <figure class="hero-counter">
+          <img class="poster-photo" src="./assets/kitchen/counter.jpg" alt="The glowing Mnyovu's Kitchen counter and sign" width="724" height="1254">
+        </figure>
       </div>
+    </section>
+    <section class="brand-banner" aria-label="Mnyovu's Kitchen brand banner">
+      <img class="poster-photo" src="./assets/brand/design-hero.jpg" alt="Sunlit Johannesburg skyline with Mnyovu's Kitchen branding" width="1200" height="1600" loading="lazy">
     </section>
 
     <div class="page-content">
@@ -93,42 +105,65 @@
       <section class="section-block" aria-labelledby="kitchen-title">
         <h2 id="kitchen-title" class="brush-heading">
           <svg class="brush-mark" preserveAspectRatio="none" viewBox="0 0 320 60" aria-hidden="true" focusable="false"><path d="M8 13 42 8 93 11 151 7 204 11 310 8 303 21 318 31 301 48 244 44 187 49 126 45 14 51 20 37 3 28Z"></path></svg>
-          <span>Our Kitchen - what to expect</span>
+          <span>From our Kitchen</span>
         </h2>
         <div class="photo-grid">
           <figure class="photo-frame">
-            <figcaption class="photo-fallback">Storefront photo will be added soon.</figcaption>
+            <img class="poster-photo gallery-photo gallery-photo--full" src="./assets/food/plate-full.jpg" alt="A full plate with yellow rice, coleslaw and stew" width="1200" height="1600" loading="lazy">
+            <figcaption class="photo-caption">Fresh from our kitchen</figcaption>
           </figure>
           <figure class="photo-frame">
-            <figcaption class="photo-fallback">Counter photo will be added soon.</figcaption>
+            <img class="poster-photo gallery-photo gallery-photo--plates" src="./assets/food/plates.jpg" alt="Two plates of yellow rice, coleslaw and stew" width="1200" height="1600" loading="lazy">
+            <figcaption class="photo-caption">Made with care</figcaption>
           </figure>
           <figure class="photo-frame">
-            <figcaption class="photo-fallback">Interior photo will be added soon.</figcaption>
+            <img class="poster-photo gallery-photo gallery-photo--platter" src="./assets/food/platter.jpg" alt="A wooden platter prepared for sharing" width="726" height="895" loading="lazy">
+            <figcaption class="photo-caption">A feast worth sharing</figcaption>
           </figure>
         </div>
       </section>
 
-      <section class="section-block" aria-labelledby="visit-title">
-        <h2 id="visit-title" class="brush-heading">
-          <svg class="brush-mark" preserveAspectRatio="none" viewBox="0 0 320 60" aria-hidden="true" focusable="false"><path d="M8 13 42 8 93 11 151 7 204 11 310 8 303 21 318 31 301 48 244 44 187 49 126 45 14 51 20 37 3 28Z"></path></svg>
-          <span>Visit our kitchen</span>
-        </h2>
-        <address class="address-block">
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=35+Macintyre+Street+Jeppestown+Johannesburg" target="_blank" rel="noopener">35 Macintyre Street, Jeppestown, Johannesburg</a>
-        </address>
-        <p id="hours-summary"></p>
-        <div class="map-actions">
-          <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=35+Macintyre+Street+Jeppestown+Johannesburg" target="_blank" rel="noopener">Get directions</a>
-          <a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=35+Macintyre+Street+Jeppestown+Johannesburg" target="_blank" rel="noopener">Open in Maps</a>
+      <section class="section-block delivery-feature" aria-labelledby="delivery-title">
+        <img class="poster-photo delivery-photo" src="./assets/kitchen/delivery-bikes.jpg" alt="Delivery motorbikes with kitchen boxes outside the shop" width="1200" height="1600" loading="lazy">
+        <div>
+          <h2 id="delivery-title" class="brush-heading">
+            <svg class="brush-mark" preserveAspectRatio="none" viewBox="0 0 320 60" aria-hidden="true" focusable="false"><path d="M8 13 42 8 93 11 151 7 204 11 310 8 303 21 318 31 301 48 244 44 187 49 126 45 14 51 20 37 3 28Z"></path></svg>
+            <span>We Deliver</span>
+          </h2>
+          <p>Fresh from Jeppestown to your door, by motorbike.</p>
+          <a class="button" href="./menu.html">Order from the menu</a>
         </div>
-        <iframe class="map-frame" src="https://www.google.com/maps?q=35+Macintyre+Street,+Jeppestown,+Johannesburg&amp;output=embed" loading="lazy" title="Map showing Mnyovu's Kitchen"></iframe>
+      </section>
+
+      <section class="section-block kitchen-story" aria-labelledby="visit-title">
+        <div class="kitchen-story-copy">
+          <h2 id="visit-title" class="brush-heading">
+            <svg class="brush-mark" preserveAspectRatio="none" viewBox="0 0 320 60" aria-hidden="true" focusable="false"><path d="M8 13 42 8 93 11 151 7 204 11 310 8 303 21 318 31 301 48 244 44 187 49 126 45 14 51 20 37 3 28Z"></path></svg>
+            <span>The Kitchen</span>
+          </h2>
+          <p>Come by for hearty plates and a warm welcome in the heart of Jeppestown.</p>
+          <address class="address-block">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=35+Macintyre+Street+Jeppestown+Johannesburg" target="_blank" rel="noopener">35 Macintyre Street, Jeppestown, Johannesburg</a>
+          </address>
+          <p id="hours-summary"></p>
+          <div class="map-actions">
+            <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=35+Macintyre+Street+Jeppestown+Johannesburg" target="_blank" rel="noopener">Get directions</a>
+            <a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=35+Macintyre+Street+Jeppestown+Johannesburg" target="_blank" rel="noopener">Open in Maps</a>
+          </div>
+          <iframe class="map-frame" src="https://www.google.com/maps?q=35+Macintyre+Street,+Jeppestown,+Johannesburg&amp;output=embed" loading="lazy" title="Map showing Mnyovu's Kitchen"></iframe>
+        </div>
+        <figure class="kitchen-portrait">
+          <img class="poster-photo" src="./assets/kitchen/owner-at-table.jpg" alt="A diner seated at a table beside the kitchen menu banner" width="703" height="1102" loading="lazy">
+          <figcaption class="photo-caption">Come hungry - 35 Macintyre Street, Jeppestown</figcaption>
+        </figure>
       </section>
     </div>
   </main>
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <span class="wordmark">MNYOVU'S <span class="wordmark-accent">KITCHEN</span></span>
+        <img class="footer-logo" src="./assets/logo/logo.png" alt="Mnyovu's Kitchen - Thatha Lento" width="557" height="424" loading="lazy" onerror="this.hidden=true; this.nextElementSibling.hidden=false">
+        <span class="wordmark wordmark-fallback" hidden>MNYOVU'S KITCHEN</span>
         <p class="footer-tagline">It's not just a meal, it's an experience</p>
       </div>
       <address class="address-block">
