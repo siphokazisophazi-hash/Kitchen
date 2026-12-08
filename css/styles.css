@@ -613,6 +613,82 @@ dialog::backdrop {
   outline-offset: 3px;
 }
 
+.driver-identity-form,
+.driver-code-form,
+.driver-report-form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.driver-identity-form {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+
+.driver-identity-form label,
+.driver-code-form label,
+.driver-report-form label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 700;
+}
+
+.driver-identity-form input,
+.driver-code-form input,
+.driver-report-form select,
+.driver-report-form textarea {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #767d77;
+  border-radius: 0.45rem;
+  padding: 0.65rem;
+  background: #fff;
+  color: var(--ink);
+}
+
+.driver-report-form textarea {
+  min-height: 90px;
+}
+
+.driver-order-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.driver-order-card {
+  display: grid;
+  gap: 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  padding: 1rem;
+  background: var(--surface);
+}
+
+.driver-order-card h3,
+.driver-order-card p {
+  margin: 0;
+}
+
+.driver-order-items {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.driver-report {
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+}
+
+.driver-report summary {
+  color: var(--green);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.driver-report-form {
+  margin-top: 0.75rem;
+}
+
 .checkout-section textarea {
   width: 100%;
   min-height: 110px;
@@ -781,6 +857,10 @@ dialog::backdrop {
   .header-inner {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .driver-identity-form {
+    grid-template-columns: 1fr;
   }
 
   .brand-nav {
