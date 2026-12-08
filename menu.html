@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-ZA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse Mnyovu's Kitchen's daily menu and specials in Jeppestown, Johannesburg.">
+  <meta name="theme-color" content="#1E6B3A">
+  <meta property="og:title" content="Menu | Mnyovu's Kitchen">
+  <meta property="og:description" content="Browse today's plates and specials from Mnyovu's Kitchen.">
+  <meta property="og:image" content="./assets/logo/logo.png">
+  <title>Menu | Mnyovu's Kitchen</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/favicon-192.png">
+  <link rel="shortcut icon" href="./favicon.ico">
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script defer src="./data/menu.js"></script>
+  <script defer src="./js/shared.js"></script>
+  <script defer src="./js/menu.js"></script>
+</head>
+<body>
+  <p class="demo-banner">DEMO - sample data only</p>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html" aria-label="Mnyovu's Kitchen home">
+        <img class="brand-logo" src="./assets/logo/logo-dark.png" alt="Mnyovu's Kitchen logo" width="160" height="48" data-logo-fallback>
+        <span class="wordmark" hidden>MNYOVU'S <span class="wordmark-accent">KITCHEN</span></span>
+      </a>
+      <nav class="brand-nav" aria-label="Main navigation">
+        <a href="./index.html">Home</a>
+        <a href="./menu.html" aria-current="page">Menu</a>
+        <a href="./contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page-content">
+    <div class="section-heading">
+      <div>
+        <h1>Today's Menu</h1>
+        <p>Choose your day, then pick a plate and side.</p>
+      </div>
+    </div>
+
+    <section class="section-block" aria-labelledby="menu-specials-title">
+      <h2 id="menu-specials-title">Specials</h2>
+      <div id="menu-specials" class="card-grid" aria-live="polite"></div>
+    </section>
+    <section class="section-block" aria-labelledby="daily-offer-title">
+      <div class="content-card">
+        <h2 id="daily-offer-title">Uphuthu/Pap &amp; Braai</h2>
+        <p>Available every day. Ask the kitchen about today's price.</p>
+        <button type="button" data-open-offer>Ask in store</button>
+      </div>
+    </section>
+
+    <nav id="day-tabs" class="day-tabs" aria-label="Choose menu day"></nav>
+    <p id="menu-day-label" aria-live="polite"></p>
+    <div id="menu-sections" aria-live="polite"></div>
+  </main>
+  <div class="sticky-cart">
+    <button type="button" data-open-cart aria-label="View cart">
+      View cart (<span data-cart-count>0</span>) - <span data-cart-total>R0</span>
+    </button>
+  </div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img class="brand-logo" src="./assets/logo/logo-dark.png" alt="Mnyovu's Kitchen logo" width="160" height="40" data-logo-fallback>
+        <span class="wordmark" hidden>MNYOVU'S <span class="wordmark-accent">KITCHEN</span></span>
+      </div>
+      <address class="address-block"><a href="https://www.google.com/maps/search/?api=1&amp;query=35+Macintyre+Street+Jeppestown+Johannesburg" target="_blank" rel="noopener">35 Macintyre Street, Jeppestown, Johannesburg</a></address>
+      <a href="./contact.html">Contact the kitchen</a>
+    </div>
+  </footer>
+  <dialog data-cart-dialog aria-labelledby="cart-dialog-title">
+    <div class="dialog-header">
+      <h2 id="cart-dialog-title">Your cart</h2>
+      <form method="dialog"><button type="submit" class="secondary">Close</button></form>
+    </div>
+    <p data-cart-empty>Your cart is empty.</p>
+    <ul class="cart-dialog-items" data-cart-items></ul>
+    <p><strong>Cart total: <span data-cart-total>R0</span></strong></p>
+  </dialog>
+  <dialog data-offer-dialog aria-labelledby="offer-dialog-title">
+    <div class="dialog-header">
+      <h2 id="offer-dialog-title">Uphuthu/Pap &amp; Braai</h2>
+      <button type="button" class="secondary" data-offer-close>Close</button>
+    </div>
+    <p>Ask the kitchen for today's price, or add it to your order for confirmation.</p>
+    <div class="offer-actions">
+      <a data-kitchen-phone href="#">Call the kitchen</a>
+      <a data-kitchen-whatsapp href="#" target="_blank" rel="noopener">WhatsApp us</a>
+    </div>
+    <form class="enquiry-form" data-enquiry-form>
+      <h3>Send an enquiry</h3>
+      <label>Name <input name="name" autocomplete="name" required></label>
+      <label>Phone <input name="phone" type="tel" autocomplete="tel" required></label>
+      <label>Message <textarea name="message" required></textarea></label>
+      <button type="submit">Send an enquiry</button>
+    </form>
+    <button class="secondary" type="button" data-offer-add>Add to my order - price confirmed by the kitchen</button>
+  </dialog>
+</body>
+</html>

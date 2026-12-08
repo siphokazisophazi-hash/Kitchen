@@ -14,7 +14,9 @@
   <link rel="shortcut icon" href="./favicon.ico">
   <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
   <link rel="stylesheet" href="./css/styles.css">
+  <script defer src="./data/menu.js"></script>
   <script defer src="./js/shared.js"></script>
+  <script defer src="./js/home.js"></script>
 </head>
 <body>
   <p class="demo-banner">DEMO - sample data only</p>
@@ -25,7 +27,10 @@
         <span class="wordmark" hidden>MNYOVU'S <span class="wordmark-accent">KITCHEN</span></span>
       </a>
       <nav class="brand-nav" aria-label="Main navigation">
-        <a href="./index.html">Home</a>
+        <a href="./index.html" aria-current="page">Home</a>
+        <a href="./menu.html">Menu</a>
+        <a href="./contact.html">Contact</a>
+        <button type="button" data-open-cart>Cart (<span data-cart-count>0</span>) - <span data-cart-total>R0</span></button>
       </nav>
     </div>
   </header>
@@ -36,9 +41,72 @@
         <span class="wordmark" hidden>MNYOVU'S <span class="wordmark-accent">KITCHEN</span></span>
         <h1>Thatha Lento!!!</h1>
         <p class="tagline">It's not just a meal, it's an experience</p>
-        <a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=35+Macintyre+Street+Jeppestown+Johannesburg" target="_blank" rel="noopener">Find our kitchen</a>
+        <p><span id="open-status" class="open-badge" aria-live="polite"></span></p>
+        <a class="button" href="./menu.html">Order now</a>
       </div>
     </section>
+
+    <div class="page-content">
+      <section class="section-block" aria-labelledby="specials-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="specials-title">Special of the Day</h2>
+            <p class="muted">Today's active kitchen specials.</p>
+          </div>
+        </div>
+        <div id="home-specials" class="card-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="section-block" aria-labelledby="offer-title">
+        <div class="content-card">
+          <h2 id="offer-title">Uphuthu/Pap &amp; Braai</h2>
+          <p>Available every day. Ask the kitchen about today's price.</p>
+          <button type="button" data-open-offer>Ask in store</button>
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="menu-preview-title">
+        <div class="section-heading">
+          <div>
+            <h2 id="menu-preview-title">Today's Menu</h2>
+            <p class="muted" id="today-label"></p>
+          </div>
+          <a class="button" href="./menu.html">View full menu</a>
+        </div>
+        <div id="home-menu-preview" class="card-grid"></div>
+      </section>
+
+      <section class="section-block" aria-labelledby="kitchen-title">
+        <h2 id="kitchen-title">Our Kitchen - what to expect</h2>
+        <div class="photo-grid">
+          <figure class="photo-frame">
+            <img src="./assets/kitchen/storefront.jpg" alt="Outside view of Mnyovu's Kitchen" width="640" height="420" data-image-fallback>
+            <figcaption class="photo-fallback" hidden>Storefront photo will be added soon.</figcaption>
+          </figure>
+          <figure class="photo-frame">
+            <img src="./assets/kitchen/counter.jpg" alt="Service counter at Mnyovu's Kitchen" width="640" height="420" data-image-fallback>
+            <figcaption class="photo-fallback" hidden>Counter photo will be added soon.</figcaption>
+          </figure>
+          <figure class="photo-frame">
+            <img src="./assets/kitchen/interior.jpg" alt="Interior of Mnyovu's Kitchen" width="640" height="420" data-image-fallback>
+            <figcaption class="photo-fallback" hidden>Interior photo will be added soon.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section-block" aria-labelledby="visit-title">
+        <h2 id="visit-title">Visit our kitchen</h2>
+        <address class="address-block">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=35+Macintyre+Street+Jeppestown+Johannesburg" target="_blank" rel="noopener">35 Macintyre Street, Jeppestown, Johannesburg</a>
+        </address>
+        <p id="hours-summary"></p>
+        <div class="map-actions">
+          <a class="button" href="https://www.google.com/maps/dir/?api=1&amp;destination=35+Macintyre+Street+Jeppestown+Johannesburg" target="_blank" rel="noopener">Get directions</a>
+          <a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=35+Macintyre+Street+Jeppestown+Johannesburg" target="_blank" rel="noopener">Open in Maps</a>
+        </div>
+        <iframe class="map-frame" src="https://www.google.com/maps?q=35+Macintyre+Street,+Jeppestown,+Johannesburg&amp;output=embed" loading="lazy" title="Map showing Mnyovu's Kitchen"></iframe>
+      </section>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="footer-inner">
@@ -46,9 +114,41 @@
         <img class="brand-logo" src="./assets/logo/logo-dark.png" alt="Mnyovu's Kitchen logo" width="160" height="40" data-logo-fallback>
         <span class="wordmark" hidden>MNYOVU'S <span class="wordmark-accent">KITCHEN</span></span>
       </div>
-      <p class="muted">35 Macintyre Street, Jeppestown, Johannesburg</p>
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=35+Macintyre+Street+Jeppestown+Johannesburg" target="_blank" rel="noopener">35 Macintyre Street, Jeppestown</a>
+      <address class="address-block">
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=35+Macintyre+Street+Jeppestown+Johannesburg" target="_blank" rel="noopener">35 Macintyre Street, Jeppestown, Johannesburg</a>
+      </address>
+      <a href="./contact.html">Contact the kitchen</a>
     </div>
   </footer>
+
+  <dialog data-cart-dialog aria-labelledby="cart-dialog-title">
+    <div class="dialog-header">
+      <h2 id="cart-dialog-title">Your cart</h2>
+      <form method="dialog"><button type="submit" class="secondary">Close</button></form>
+    </div>
+    <p data-cart-empty>Your cart is empty.</p>
+    <ul class="cart-dialog-items" data-cart-items></ul>
+    <p><strong>Cart total: <span data-cart-total>R0</span></strong></p>
+  </dialog>
+
+  <dialog data-offer-dialog aria-labelledby="offer-dialog-title">
+    <div class="dialog-header">
+      <h2 id="offer-dialog-title">Uphuthu/Pap &amp; Braai</h2>
+      <button type="button" class="secondary" data-offer-close>Close</button>
+    </div>
+    <p>Ask the kitchen for today's price, or add it to your order for confirmation.</p>
+    <div class="offer-actions">
+      <a data-kitchen-phone href="#">Call the kitchen</a>
+      <a data-kitchen-whatsapp href="#" target="_blank" rel="noopener">WhatsApp us</a>
+    </div>
+    <form class="enquiry-form" data-enquiry-form>
+      <h3>Send an enquiry</h3>
+      <label>Name <input name="name" autocomplete="name" required></label>
+      <label>Phone <input name="phone" type="tel" autocomplete="tel" required></label>
+      <label>Message <textarea name="message" required></textarea></label>
+      <button type="submit">Send an enquiry</button>
+    </form>
+    <button class="secondary" type="button" data-offer-add>Add to my order - price confirmed by the kitchen</button>
+  </dialog>
 </body>
 </html>
