@@ -21,8 +21,8 @@ const BUSINESS = {
   deliveryHours: "Delivery available during opening hours (last delivery orders 30 minutes before closing)",
   // No delivery distance limit: distance only affects the delivery fee (see the cart rules)
   // DEMO contact details - replace with the kitchen's real ones later
-  phone: "073 799 7397",
-  phoneIntl: "+27737997397",
+  phone: "078 470 5857",
+  phoneIntl: "+27784705857",
   complaintsEmail: "mlungisingubane23@gmail.com",
   social: { tiktok: "@mnyovu_uyatinyela" },
   // Approximate colours picked from the logo - adjust if needed
