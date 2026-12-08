@@ -689,6 +689,142 @@ dialog::backdrop {
   margin-top: 0.75rem;
 }
 
+.owner-summary .content-card h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+}
+
+.owner-summary .content-card p {
+  margin: 0;
+}
+
+.owner-section {
+  margin-block: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  padding: 1rem;
+  background: var(--surface);
+}
+
+.owner-section > summary {
+  color: var(--green);
+  font-size: 1.15rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.owner-card-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.owner-record-card {
+  display: grid;
+  gap: 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  padding: 0.9rem;
+  background: #fff;
+}
+
+.owner-record-card h3,
+.owner-record-card p {
+  margin: 0;
+}
+
+.owner-record-card details {
+  border-top: 1px solid var(--border);
+  padding-top: 0.55rem;
+}
+
+.owner-record-card details summary {
+  color: var(--green);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.owner-json {
+  max-height: 24rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.owner-order-form,
+.owner-menu-form,
+.owner-special-fields,
+.owner-complaint-form {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.owner-order-form {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+
+.owner-order-form label,
+.owner-menu-form label,
+.owner-special-fields label,
+.owner-complaint-form label,
+.owner-search label,
+#audit-search {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 700;
+}
+
+.owner-order-form select,
+.owner-menu-form input[type="number"],
+.owner-search input,
+.owner-search select,
+#audit-search {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #767d77;
+  border-radius: 0.45rem;
+  padding: 0.6rem;
+  background: #fff;
+  color: var(--ink);
+}
+
+.owner-menu-form .day-price-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.55rem;
+}
+
+.day-price-list label {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 700;
+}
+
+.owner-complaint-notes,
+.owner-order-items {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.owner-search {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-block: 0.75rem;
+}
+
+.danger-button {
+  background: #8a2d21;
+}
+
+.danger-button:hover {
+  background: #6d2119;
+}
+
 .checkout-section textarea {
   width: 100%;
   min-height: 110px;
@@ -860,6 +996,10 @@ dialog::backdrop {
   }
 
   .driver-identity-form {
+    grid-template-columns: 1fr;
+  }
+
+  .owner-order-form {
     grid-template-columns: 1fr;
   }
 
