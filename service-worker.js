@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "mnyovu-kitchen-shell-v5";
+const CACHE_NAME = "mnyovu-kitchen-shell-v8";
 const APP_SHELL = [
   "./",
   "./index.html",

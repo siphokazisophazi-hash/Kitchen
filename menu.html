@@ -22,7 +22,7 @@
   <script defer src="./js/records.js"></script>
   <script defer src="./js/menu.js"></script>
 </head>
-<body>
+<body class="customer-page">
   <p class="demo-banner">DEMO - sample data only</p>
   <header class="site-header">
     <div class="header-inner">
@@ -35,24 +35,35 @@
         <a href="./contact.html">Contact</a>
         <a href="./driver.html">Driver demo</a>
         <a href="./owner.html">Owner demo</a>
+        <a class="button" href="./cart.html">Cart (<span data-cart-count>0</span>)</a>
       </nav>
     </div>
   </header>
   <main class="page-content">
     <div class="section-heading">
       <div>
-        <h1>Today's Menu</h1>
+        <h1 class="brush-heading">
+          <svg class="brush-mark" viewBox="0 0 320 60" aria-hidden="true" focusable="false"><path d="M8 13 42 8 93 11 151 7 204 11 310 8 303 21 318 31 301 48 244 44 187 49 126 45 14 51 20 37 3 28Z"></path></svg>
+          <span>Today's Menu</span>
+        </h1>
         <p>Choose your day, then pick a plate and side.</p>
       </div>
     </div>
 
     <section class="section-block" aria-labelledby="menu-specials-title">
-      <h2 id="menu-specials-title">Specials</h2>
+      <h2 id="menu-specials-title" class="brush-heading">
+        <svg class="brush-mark" viewBox="0 0 320 60" aria-hidden="true" focusable="false"><path d="M8 13 42 8 93 11 151 7 204 11 310 8 303 21 318 31 301 48 244 44 187 49 126 45 14 51 20 37 3 28Z"></path></svg>
+        <span>Specials</span>
+        <svg class="chilli-mark" viewBox="0 0 44 28" aria-hidden="true" focusable="false"><path d="M4 18C7 7 18 4 34 11 27 22 16 25 4 18Z"></path><path d="M32 10c3-4 6-5 9-4"></path></svg>
+      </h2>
       <div id="menu-specials" class="card-grid" aria-live="polite"></div>
     </section>
     <section class="section-block" aria-labelledby="daily-offer-title">
       <div class="content-card">
-        <h2 id="daily-offer-title">Uphuthu/Pap &amp; Braai</h2>
+        <h2 id="daily-offer-title" class="brush-heading">
+          <svg class="brush-mark" viewBox="0 0 320 60" aria-hidden="true" focusable="false"><path d="M8 13 42 8 93 11 151 7 204 11 310 8 303 21 318 31 301 48 244 44 187 49 126 45 14 51 20 37 3 28Z"></path></svg>
+          <span>Uphuthu/Pap &amp; Braai</span>
+        </h2>
         <p>Available every day. Ask the kitchen about today's price.</p>
         <button type="button" data-open-offer>Ask in store</button>
       </div>
@@ -62,17 +73,24 @@
     <p id="menu-day-label" aria-live="polite"></p>
     <div id="menu-sections" aria-live="polite"></div>
   </main>
-  <div class="sticky-cart">
-    <a class="button" href="./cart.html">
-      Cart (<span data-cart-count>0</span>) <span data-cart-total hidden>· R0</span>
-    </a>
-  </div>
+  <nav class="mobile-action-bar" aria-label="Quick actions">
+    <a href="./menu.html">Menu</a>
+    <a href="./cart.html">Cart (<span data-cart-count>0</span>)</a>
+    <a href="tel:+27737997397">Call</a>
+  </nav>
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-brand">
         <span class="wordmark">MNYOVU'S <span class="wordmark-accent">KITCHEN</span></span>
+        <p class="footer-tagline">It's not just a meal, it's an experience</p>
       </div>
       <address class="address-block"><a href="https://www.google.com/maps/search/?api=1&amp;query=35+Macintyre+Street+Jeppestown+Johannesburg" target="_blank" rel="noopener">35 Macintyre Street, Jeppestown, Johannesburg</a></address>
+      <ul class="footer-hours">
+        <li>Mon - Fri: 07:00 - 19:00</li>
+        <li>Saturday: 08:00 - 18:00</li>
+        <li>Sunday: 09:00 - 16:00</li>
+      </ul>
+      <a class="footer-whatsapp" href="https://wa.me/27737997397" target="_blank" rel="noopener">WhatsApp the kitchen</a>
       <a href="./contact.html">Contact the kitchen</a>
     </div>
   </footer>

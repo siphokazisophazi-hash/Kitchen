@@ -6,6 +6,18 @@
   const specials = document.getElementById("menu-specials");
   let selectedDay = getTodayKey();
 
+  function makeBrushStroke() {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    svg.setAttribute("viewBox", "0 0 320 60");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    svg.classList.add("brush-mark");
+    path.setAttribute("d", "M8 13 42 8 93 11 151 7 204 11 310 8 303 21 318 31 301 48 244 44 187 49 126 45 14 51 20 37 3 28Z");
+    svg.append(path);
+    return svg;
+  }
+
   function makeAddControl(options, addItem, unavailable) {
     const actions = document.createElement("div");
     actions.className = "item-actions";
@@ -114,7 +126,10 @@
     DAYS.forEach(function (day) {
       const button = document.createElement("button");
       button.type = "button";
-      button.textContent = day.label;
+      button.className = "day-tab";
+      const label = document.createElement("span");
+      label.textContent = day.label;
+      button.append(makeBrushStroke(), label);
       button.setAttribute("aria-pressed", String(day.key === selectedDay));
       button.addEventListener("click", function () {
         selectedDay = day.key;
@@ -138,7 +153,10 @@
       const section = document.createElement("section");
       section.className = "section-block category-section";
       const heading = document.createElement("h2");
-      heading.textContent = group.title;
+      heading.className = "brush-heading";
+      const title = document.createElement("span");
+      title.textContent = group.title;
+      heading.append(makeBrushStroke(), title);
       const cards = document.createElement("div");
       cards.className = "card-grid";
       group.items.forEach(function (dish) {
