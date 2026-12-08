@@ -123,7 +123,8 @@
       element.textContent = String(totals.count);
     });
     document.querySelectorAll("[data-cart-total]").forEach(function (element) {
-      element.textContent = formatMoney(totals.total);
+      element.textContent = "\u00b7 " + formatMoney(totals.total);
+      element.hidden = totals.count === 0;
     });
   }
 
@@ -183,18 +184,6 @@
   }
 
   function initSharedPage() {
-    initLogoFallbacks(document);
-    document.querySelectorAll("[data-image-fallback]").forEach(function (image) {
-      const fallback = image.parentElement.querySelector(".photo-fallback");
-      if (!fallback) return;
-      function showFallback() {
-        image.hidden = true;
-        fallback.hidden = false;
-      }
-      image.addEventListener("error", showFallback, { once: true });
-      if (image.complete && image.naturalWidth === 0) showFallback();
-      if (image.complete && image.naturalWidth > 0) fallback.hidden = true;
-    });
     document.querySelectorAll("[data-offer-dialog]").forEach(function (dialog) {
       document.querySelectorAll("[data-open-offer]").forEach(function (opener) {
         opener.addEventListener("click", function () {
@@ -204,23 +193,6 @@
       bindDailyOffer(dialog);
     });
     updateCartIndicators();
-  }
-
-  function initLogoFallbacks(root) {
-    const scope = root || document;
-    scope.querySelectorAll("[data-logo-fallback]").forEach(function (image) {
-      const fallback = image.parentElement.querySelector(".wordmark");
-      if (!fallback) return;
-
-      function showFallback() {
-        image.hidden = true;
-        fallback.hidden = false;
-      }
-
-      image.addEventListener("error", showFallback, { once: true });
-      if (image.complete && image.naturalWidth === 0) showFallback();
-      if (image.complete && image.naturalWidth > 0) fallback.hidden = true;
-    });
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -246,7 +218,6 @@
     read: read,
     write: write,
     remove: remove,
-    initLogoFallbacks: initLogoFallbacks,
     getTodayISO: getTodayISO,
     getDishes: getDishes,
     getDishPrice: getDishPrice,

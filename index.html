@@ -7,12 +7,14 @@
   <meta name="theme-color" content="#1E6B3A">
   <meta property="og:title" content="Mnyovu's Kitchen">
   <meta property="og:description" content="Thatha Lento!!! It's not just a meal, it's an experience.">
-  <meta property="og:image" content="./assets/logo/logo.png">
+  <meta property="og:image" content="./assets/icons/app-icon-512.png">
   <title>Mnyovu's Kitchen | Thatha Lento!!!</title>
   <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700;800&family=Kaushan+Script&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/favicon-192.png">
-  <link rel="shortcut icon" href="./favicon.ico">
   <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
   <link rel="stylesheet" href="./css/styles.css">
   <script defer src="./data/menu.js"></script>
@@ -25,8 +27,7 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="./index.html" aria-label="Mnyovu's Kitchen home">
-        <img class="brand-logo" src="./assets/logo/logo-dark.png" alt="Mnyovu's Kitchen logo" width="160" height="48" data-logo-fallback>
-        <span class="wordmark" hidden>MNYOVU'S <span class="wordmark-accent">KITCHEN</span></span>
+        <span class="wordmark">MNYOVU'S <span class="wordmark-accent">KITCHEN</span></span>
       </a>
       <nav class="brand-nav" aria-label="Main navigation">
         <a href="./index.html" aria-current="page">Home</a>
@@ -34,15 +35,14 @@
         <a href="./contact.html">Contact</a>
         <a href="./driver.html">Driver demo</a>
         <a href="./owner.html">Owner demo</a>
-        <a class="button" href="./cart.html">View cart (<span data-cart-count>0</span>) - <span data-cart-total>R0</span></a>
+        <a class="button" href="./cart.html">Cart (<span data-cart-count>0</span>) <span data-cart-total hidden>· R0</span></a>
       </nav>
     </div>
   </header>
-  <main>
+  <main class="home-main">
     <section class="hero">
       <div class="hero-inner">
-        <img class="hero-logo" src="./assets/logo/logo.png" alt="Mnyovu's Kitchen logo" width="280" height="180" data-logo-fallback>
-        <span class="wordmark" hidden>MNYOVU'S <span class="wordmark-accent">KITCHEN</span></span>
+        <span class="wordmark">MNYOVU'S <span class="wordmark-accent">KITCHEN</span></span>
         <h1>Thatha Lento!!!</h1>
         <p class="tagline">It's not just a meal, it's an experience</p>
         <p><span id="open-status" class="open-badge" aria-live="polite"></span></p>
@@ -84,16 +84,13 @@
         <h2 id="kitchen-title">Our Kitchen - what to expect</h2>
         <div class="photo-grid">
           <figure class="photo-frame">
-            <img src="./assets/kitchen/storefront.jpg" alt="Outside view of Mnyovu's Kitchen" width="640" height="420" data-image-fallback>
-            <figcaption class="photo-fallback" hidden>Storefront photo will be added soon.</figcaption>
+            <figcaption class="photo-fallback">Storefront photo will be added soon.</figcaption>
           </figure>
           <figure class="photo-frame">
-            <img src="./assets/kitchen/counter.jpg" alt="Service counter at Mnyovu's Kitchen" width="640" height="420" data-image-fallback>
-            <figcaption class="photo-fallback" hidden>Counter photo will be added soon.</figcaption>
+            <figcaption class="photo-fallback">Counter photo will be added soon.</figcaption>
           </figure>
           <figure class="photo-frame">
-            <img src="./assets/kitchen/interior.jpg" alt="Interior of Mnyovu's Kitchen" width="640" height="420" data-image-fallback>
-            <figcaption class="photo-fallback" hidden>Interior photo will be added soon.</figcaption>
+            <figcaption class="photo-fallback">Interior photo will be added soon.</figcaption>
           </figure>
         </div>
       </section>
@@ -115,8 +112,7 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <img class="brand-logo" src="./assets/logo/logo-dark.png" alt="Mnyovu's Kitchen logo" width="160" height="40" data-logo-fallback>
-        <span class="wordmark" hidden>MNYOVU'S <span class="wordmark-accent">KITCHEN</span></span>
+        <span class="wordmark">MNYOVU'S <span class="wordmark-accent">KITCHEN</span></span>
       </div>
       <address class="address-block">
         <a href="https://www.google.com/maps/search/?api=1&amp;query=35+Macintyre+Street+Jeppestown+Johannesburg" target="_blank" rel="noopener">35 Macintyre Street, Jeppestown, Johannesburg</a>
